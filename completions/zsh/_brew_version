@@ -1,3 +1,7 @@
 #autoload
 
-_arguments '*:formula:__brew_formulae'
+_arguments -s -S -A \
+  '(-a --all -i --installed)'{-a,--all}'[include disabled formula versions]' \
+  '(-a --all -i --installed)'{-i,--installed}'[list all installed formulae]' \
+  '(-a --all -h --help -i --installed)'{-h,--help}'[print command usage]' \
+  ':formula:__brew_formulae'

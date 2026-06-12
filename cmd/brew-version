@@ -1,9 +1,10 @@
 #!/bin/sh
 #:  * `version` [--all] *formula* [...]
+#:         `brew version` --installed
 #:
 #:Show all available and installed versions of *formula*.
 #:
-#:    -a, --all                        List disabled versioned formulae
+#:    -a, --all                        Include disabled formula versions
 #:    -i, --installed                  List all installed formulae
 
 set -fue
@@ -45,12 +46,12 @@ link_flag (){
 JQ_FILTER="| select(.show)"
 ALL_INSTALLED=
 while [ "$#" -gt 0 ]; do
-  case "$1" in
-  -a|--all)
+  case $1 in
+  --all)
     JQ_FILTER=
     shift
     ;;
-  -i|--installed)
+  --installed)
     ALL_INSTALLED=1
     shift
     ;;
@@ -58,9 +59,14 @@ while [ "$#" -gt 0 ]; do
     shift
     break
     ;;
-  -*)
+  --*)
     echo "Unknown option: $1" >&2
     exit 1
+    ;;
+  -*)
+    case $1 in *a*) JQ_FILTER= ; esac
+    case $1 in *i*) ALL_INSTALLED=1 ; esac
+    shift
     ;;
   *)
     break
@@ -71,7 +77,7 @@ done
 # list all installed formulae
 if [ -n "$ALL_INSTALLED" ]; then
   if [ -n "$*" ]; then
-    echo "brew version: --installed does not accept other flags or arguments" >&2
+    echo "brew version: --installed does not accept any arguments" >&2
     exit 1
   fi
 
