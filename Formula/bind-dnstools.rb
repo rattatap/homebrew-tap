@@ -4,7 +4,7 @@ class BindDnstools < Formula
   homepage formula["homepage"]
   url formula["urls"]["stable"]["url"]
   sha256 formula["urls"]["stable"]["checksum"]
-  license formula["urls"]["stable"]["license"]
+  license formula["license"]
 
   version_scheme 1
 

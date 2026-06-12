@@ -4,7 +4,7 @@ class FwknopClient < Formula
   homepage formula["homepage"]
   url formula["urls"]["stable"]["url"]
   sha256 formula["urls"]["stable"]["checksum"]
-  license formula["urls"]["stable"]["license"]
+  license formula["license"]
   head "https://github.com/mrash/fwknop.git", branch: "master"
 
   uses_from_macos "libpcap"
