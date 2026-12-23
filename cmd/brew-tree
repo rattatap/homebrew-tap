@@ -1,5 +1,5 @@
 #!/bin/sh
 #:  * `tree` [*formula* ...]
 #:
-#:Alias for `brew deps --tree --installed`
+#:  Alias for `brew deps --tree --installed`
 brew deps --tree --installed $*

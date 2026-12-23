@@ -1,5 +1,5 @@
 #!/bin/sh
 #:  * `out` [args...]
 #:
-#:Alias for `brew outdated`
+#:  Alias for `brew outdated`
 brew outdated $*

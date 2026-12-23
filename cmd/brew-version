@@ -2,7 +2,7 @@
 #:  * `version` [--all] *formula* [...]
 #:         `brew version` --installed
 #:
-#:Show all available and installed versions of *formula*.
+#:  Show all available and installed versions of *formula*.
 #:
 #:    -a, --all                        Include disabled formula versions
 #:    -i, --installed                  List all installed formulae

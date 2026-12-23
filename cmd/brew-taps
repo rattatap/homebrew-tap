@@ -1,7 +1,7 @@
 #!/usr/bin/env -S zsh --no-rcs
 #:  * `taps`
 #:
-#:Print table of installed taps and tap details.
+#:  Print table of installed taps and tap details.
 #:  
 #:  Tap details:
 #:    Tap: canonical name of tap

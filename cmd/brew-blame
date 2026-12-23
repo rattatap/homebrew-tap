@@ -1,7 +1,7 @@
 #!/usr/bin/env -S zsh --no-rcs
 #:  * `blame` [-g|--github] *formula*
 #:
-#:Run `git blame` on a formula
+#:  Run `git blame` on a formula
 #:
 #:    -g, --github                     Open formula on github
 #:    -v, --verbose                    Print command to be run

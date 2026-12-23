@@ -1,5 +1,5 @@
 #!/bin/sh
 #:  * `s` [args...]
 #:
-#:Alias for `brew search`
+#:  Alias for `brew search`
 brew search $*

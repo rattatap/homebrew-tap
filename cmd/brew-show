@@ -1,5 +1,5 @@
 #!/bin/sh
 #:  * `show` [args...]
 #:
-#:Alias for `brew info`
+#:  Alias for `brew info`
 brew info $*

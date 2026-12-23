@@ -1,5 +1,5 @@
 #!/bin/sh
 #:  * `why` [*formula* ...]
 #:
-#:Alias for `brew uses --installed --recursive`
+#:  Alias for `brew uses --installed --recursive`
 brew uses --installed --recursive $*
