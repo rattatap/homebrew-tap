@@ -15,10 +15,22 @@
 #:    ! - tap is not a git repo, or has no remote/origin
 #:    (foo) - tap is currently on branch "foo"
 
-countfiles () {
+count_rb () {
   local dir=$1
-  [[ -e $dir ]] && cnt=$(find $dir -type f | wc -l | awk '{ print $1 }') || cnt='-'
-  print -- $cnt
+  local cnt='-'
+  [[ -e $dir ]] && cnt=$(find $dir -type f -name '*.rb' | wc -l)
+  print -- ${=cnt}
+}
+
+count_exec () {
+  local dir=$1
+  local cnt='-'
+  local cmds=()
+  if [[ -e $dir ]]; then
+    cmds=( $dir/*(*N) )
+    cnt=$#cmds
+  fi
+  print -- ${cnt}
 }
 
 sizedir () {
@@ -60,9 +72,9 @@ tap_status () {
   local brews casks cmnds dsize main branch dirty
 
   {
-    exec {brews_fd} < <(countfiles $gitdir/Formula)
-    exec {casks_fd} < <(countfiles $gitdir/Casks)
-    exec {cmnds_fd} < <(countfiles $gitdir/cmd)
+    exec {brews_fd} < <(count_rb $gitdir/Formula)
+    exec {casks_fd} < <(count_rb $gitdir/Casks)
+    exec {cmnds_fd} < <(count_exec $gitdir/cmd)
     exec {dsize_fd} < <(sizedir $gitdir)
     exec {gmain_fd} < <(upstream_branch $gitdir)
     exec {brnch_fd} < <(branch $gitdir)
@@ -97,14 +109,14 @@ tap_status () {
 }
 
 HOMEBREW_TAPS=${HOMEBREW_LIBRARY-/opt/homebrew/Library}/Taps
-taps=( `find ${HOMEBREW_TAPS} -type d -depth 2 | sort` )
-name_width=13
+taps=( ${HOMEBREW_TAPS}/*/*/ )
+taps=( ${(@)taps%/} )
+name_width=1
 padding=${HOMEBREW_TAPS}/homebrew-
-padding=${#padding}
 for x in $taps; do
-  w=$(( ${#x} - padding ))
-  name_width=$(( w > name_width ? w : name_width ))
+  name_width=$(( ${#x} > name_width ? ${#x} : name_width ))
 done
+name_width=$(( name_width - ${#padding} ))
 
 typeset -a fds
 
